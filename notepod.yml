@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: notes
+  namespace: workshop
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo 'Hello from BusyBox' > /data/hello.txt && sleep 3600"]
+      volumeMounts:
+        - name: data
+          mountPath: /data # where the storage appers in the container
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: notes-pvc # the claim from pvc.yaml

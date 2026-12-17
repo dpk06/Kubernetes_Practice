@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: notes-pvc
+  namespace: workshop
+spec:
+  accessModes:
+    - ReadWriteOnce # one node can mount the volume as read-write
+  resources:
+    requests:
+      storage: 5Gi
+  # storageClassName: gp3   # omit to use the cluster's default StorageClass
